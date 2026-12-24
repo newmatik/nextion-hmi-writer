@@ -12,6 +12,8 @@ jobs:
   test:
     # The test suite is stdlib-only and parses the vectors out of test-vectors.md. It needs no
     # Nextion Editor, no Windows and no .HMI files, so it runs anywhere.
+    # Shared self-hosted runners, public repo: a pull request from a fork runs nothing.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ${{ vars.LINUX_RUNNER || 'beast' }}
     strategy:
       matrix:
@@ -28,6 +30,8 @@ jobs:
 
   lint:
     # Informational only: a style pass over the tooling. It never blocks a merge.
+    # Shared self-hosted runners, public repo: a pull request from a fork runs nothing.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ${{ vars.LINUX_RUNNER || 'beast' }}
     continue-on-error: true
     steps:
