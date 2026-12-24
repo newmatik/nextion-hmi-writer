@@ -17,8 +17,9 @@ python -m unittest research.test_vectors research.test_hmi_binary
 `test_vectors` verifies [`research/nextion_hmi_checksum.py`](research/nextion_hmi_checksum.py) against every
 vector in [`test-vectors.md`](test-vectors.md); `test_hmi_binary` checks the container, page and component
 parsing of [`research/nextion_hmi_binary.py`](research/nextion_hmi_binary.py) on containers built in memory.
-CI runs both on pushes to `main` and on pull requests from branches in this repo. A pull request from a fork is not tested
-automatically: a maintainer reads it, pushes its commits to a branch here and opens a pull request from that branch.
+CI runs both on pushes to `main` and on pull requests from branches in this repo. A pull request from a
+fork is not tested, even where its skipped checks look passed: a maintainer reads it, pushes exactly the
+commit they read to a branch here and opens a pull request from that branch.
 [`research/nextion_hmi_binary.py`](research/nextion_hmi_binary.py) is proven separately by its
 byte-exact round-trip, which needs real `.HMI` files (see below). Requires Python 3.10 or newer.
 
